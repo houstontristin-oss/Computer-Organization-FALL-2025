@@ -1,0 +1,17 @@
+Which types surprised you in size?
+        The type that surprised me in size was unsigned long, since it turned out to be 8 bytes on my system. I expected it might be the same size as unsigned int or long, but the compiler allocates a full 8 bytes.
+
+How does the “size in bytes” relate to what you know about the word size of your CPU?
+    The size in bytes relates to the word size of the CPU. Since modern CPUs are often 64-bit, the system uses 8-byte (64-bit) storage for types like unsigned long and double. Smaller types, such as int or float, remain 4 bytes...
+
+Why are there no macros for minimum unsigned int and minimum unsigned long?
+    There are no macros for minimum unsigned values because the minimum is always zero. By definition, unsigned types cannot represent negative numbers, so their lowest possible value is fixed at 0.
+
+Explain why unsigned int and unsigned long can hold larger positive values than their signed counterparts.
+    Unsigned types can hold larger positive values than signed types because they don't need to reserve any bits for sign representation. In a signed type, one bit is used to indicate whether the number is positive or negative, which lowers the number of bits available for magnitude. Unsigned types use all available bits for magnitude, effectively doubling the maximum positive value.
+
+Why is the most negative representable (normalized) float given by -FLT_MAX?
+    The most negative representable normalized float is given by -FLT_MAX because floating-point types are symmetric around zero. The largest positive float is FLT_MAX, and the smallest negative float of the same magnitude is simply its negative counterpart, -FLT_MAX.
+
+Explain what FLT_MIN and DBL_MIN tell us.
+    FLT_MIN and DBL_MIN do not represent the most negative values; instead, they represent the smallest positive normalized values greater than zero that can be stored in float and double formats. These macros tell us the limits of precision near zero, indicating how close to zero the type can get before underflowing into subnormal values.
